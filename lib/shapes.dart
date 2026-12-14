@@ -2,17 +2,25 @@
 // make Circle and Rectangle override area().
 // You will need `import 'dart:math';` for pi.
 // Read README.md for the rules. The tests check this file.
-class Shape {
-  double area() => 0;
+import 'dart:math';
+
+abstract class Shape {
+  double area();
 }
 
 class Circle extends Shape {
   final double radius;
   Circle(this.radius);
+
+  @override
+  double area() => pi * radius * radius;
 }
 
 class Rectangle extends Shape {
   final double width;
   final double height;
   Rectangle(this.width, this.height);
+
+  @override
+  double area() => width * height;
 }
